@@ -28,14 +28,16 @@ class App extends React.Component {
         const { isLoading, movies } = this.state
         // We are ready 부분에 영화 데이터를 출력
         return (
-            <div>
-                {isLoading
-                    ? 'Loading...'
-                    : movies.map((movie) => {
-                        console.log(movie)
-                        //return <Movie />
+            <section class="container">
+                {isLoading ? (
+                    <div class="loader">
+                        <span class="loader_text">Loading...</span>
+                    </div>
+                ) : (
+                    <div class="movies">
+                      {movies.map((movie) => {
                         return (
-                            <Movie
+                          <Movie
                                 key={movie.id}
                                 id={movie.id}
                                 year={movie.release_date.slice(0, 4)}
@@ -43,9 +45,11 @@ class App extends React.Component {
                                 summary={movie.overview}
                                 poster={IMG_URL + movie.poster_path}
                             />
-                        )                       
-                    })}
-            </div>
+                          )
+                        })}
+                      </div>
+                    )}
+            </section>
         )
     }
 }

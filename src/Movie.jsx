@@ -3,7 +3,14 @@
  */
 
 function Movie({ id, title, year, summary, poster}) {
-    return <h1>{title}</h1>
+    return (
+        <div class="movie_data">
+            <img src={poster} alt={title} title={title} />
+            <p class="movie_title">{title}</p>
+            <p class="movie_year">{year}</p>
+            <p class="movie_summary">{summary}</p>
+        </div>
+    )
 }
 
 export default Movie
