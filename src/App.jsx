@@ -21,6 +21,17 @@ class App extends React.Component {
         count: current.count -1,
       }))
     }
+    componentDidMount() {
+      console.log('commponent rendered')
+    }
+
+    componentDidUpdate() {
+      console.log('I just updated')
+    }
+    
+    componentWillUnmount() {
+      console.log('Goodbye, cruel world')
+    }
     
 
   render() {
