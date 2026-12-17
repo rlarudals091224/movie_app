@@ -33,7 +33,17 @@ class App extends React.Component {
                     ? 'Loading...'
                     : movies.map((movie) => {
                         console.log(movie)
-                        return <Movie />
+                        //return <Movie />
+                        return (
+                            <Movie
+                                key={movie.id}
+                                id={movie.id}
+                                year={movie.release_date.slice(0, 4)}
+                                title={movie.title}
+                                summary={movie.overview}
+                                poster={IMG_URL + movie.poster_path}
+                            />
+                        )                       
                     })}
             </div>
         )
