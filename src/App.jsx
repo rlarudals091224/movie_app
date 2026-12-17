@@ -1,19 +1,30 @@
 import React from 'react'
 
 class App extends React.Component {
-  state = {
-    count: 0,
-  }
-
-  add = () => {
-    console.log('add')
-  }
-
-  minus = () => {
-    console.log('minus')
-  }
+    constructor(props) {
+      super(props)
+      this.state = {
+        count: 0,
+      }
+      console.log('hello')
+    }
+    state = {
+      count: 0,
+    }
+    add = () => {
+      this.setState(current =>({
+        count: current.count +1,
+      }))
+    }
+    minus = () => {
+      this.setState(current =>({
+        count: current.count -1,
+      }))
+    }
+    
 
   render() {
+    console.log('render')
     return (
       <div>
         <h1>The number is: {this.state.count}</h1>
