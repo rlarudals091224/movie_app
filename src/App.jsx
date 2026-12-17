@@ -1,6 +1,7 @@
 import React from 'react'
 import axios from 'axios'
 import Movie from './Movie'
+import './App.css'
 
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY    // .env.local에 적은 API 키를 가져온다
 const MOVIE_URL = `https://api.themoviedb.org/3/discover/movie?api_key=${API_KEY}&language=ko-KR&sort_by=vote_average.desc&vote_count.gte=1000`
@@ -39,7 +40,6 @@ class App extends React.Component {
                         return (
                           <Movie
                                 key={movie.id}
-                                id={movie.id}
                                 year={movie.release_date.slice(0, 4)}
                                 title={movie.title}
                                 summary={movie.overview}

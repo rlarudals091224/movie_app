@@ -1,3 +1,5 @@
+import './Movie.css'
+
 /**
  * @param {{ year: string, title: string, summary: string, poster: string }} props
  */
